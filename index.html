@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Renix Art Gallery</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <video autoplay muted loop id="bgVideo">
+      <source src="background.mp4" type="video/mp4" />
+    </video>
+
+    <header>
+      <div class="logo">AR4M Gallery</div>
+      <button id="connectBtn" class="wallet-button">Connect Wallet</button>
+      <nav>
+        <button id="socialBtn" class="social-button">Find Me</button>
+        <a href="https://renix-400.github.io/Angg-s-art-gallery-front/">Home</a>
+        <a href="#" class="active">Gallery</a>
+      </nav>
+    </header>
+
+    <main>
+      <aside class="categories">
+        <button data-category="anime">Anime Style</button>
+        <button data-category="animation">Animation</button>
+        <button data-category="nft">NFT</button>
+        <button id="openDrop" class="open-drop-btn">🔥 Featured Drop</button>
+      </aside>
+
+      <section class="art-display">
+        <div class="nav-arrow left" id="prevBtn">&#9664;</div>
+
+        <div class="art-content">
+          <h2 id="artTitle">Title</h2>
+          <p id="artDesc">(Description)</p>
+          <div id="artMeta"></div>
+          <button id="buyBtn" class="buy-button" style="display: none">
+            Buy Now
+          </button>
+        </div>
+
+        <div class="nav-arrow right" id="nextBtn">&#9654;</div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+
+    <div id="socialModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Connect with Me</h2>
+        <ul>
+          <li>
+            <a href="https://x.com/Renix_400" target="_blank">Twitter</a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/renix_400" target="_blank"
+              >Instagram</a
+            >
+          </li>
+          <li>
+            <a href="https://www.tiktok.com/@renix_400" target="_blank"
+              >Tik Tok</a
+            >
+          </li>
+          <li>
+            <a href="https://www.youtube.com/@Renix400" target="_blank"
+              >YouTube</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://opensea.io/0xc2d6484e4e3196e404950d9467e6e419ab0043f7"
+              target="_blank"
+              >OpenSea</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.hoyolab.com/accountCenter/postList?id=113916120"
+              target="_blank"
+              >HoyoLab</a
+            >
+          </li>
+          <li><a href="mailto:anggorow140@gmail.com">Email Me</a></li>
+        </ul>
+      </div>
+    </div>
+    <audio id="bgMusic" loop>
+      <source src="Imperial March low.mp3" type="audio/mp3" />
+      Your browser does not support the audio element.
+    </audio>
+
+    <button id="musicToggle" class="music-button">▶️</button>
+
+    <div id="dropModal" class="drop-modal">
+      <div class="drop-modal-content">
+        <span class="close-drop">&times;</span>
+        <h2>🔥 Featured Drop: <span class="drop-title">"Point Out"</span></h2>
+        <video autoplay muted loop playsinline>
+          <source src="SHOT SUIT (1).mp4" type="video/mp4" />
+        </video>
+        <p>
+          Celebrate the launch of AR4M Gallery with this 3/4 animated NFT,
+          available now on OpenSea.
+        </p>
+        <a
+          href="https://opensea.io/assets/matic/0xd1d7878cb58ad61129fca1bd5ef263cf2ed13f00/1"
+          target="_blank"
+          class="buy-featured"
+        >
+          🛒 Buy on OpenSea
+        </a>
+      </div>
+    </div>
+  </body>
+</html>
