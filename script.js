@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "Check that the Google Sheet is shared publicly and SHEET_ID is set.";
     }
   }
-  }
+  
 
   function updateArt() {
     const content = document.querySelector(".art-content");
