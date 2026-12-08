@@ -24,32 +24,37 @@ document.addEventListener("DOMContentLoaded", () => {
       const jsonText = rawText.replace(/^[^(]+\(/, "").replace(/\);?\s*$/, "");
       const data = JSON.parse(jsonText);
 
-      const cols = data.table.cols.map((c) => c.label.trim().toLowerCase());
       const grouped = { art: [], animation: [], nft: [] };
 
+      const getVal = (row, idx) => {
+        const cell = row && row.c && row.c[idx];
+        if (!cell) return "";
+        const val = cell.v !== null && cell.v !== undefined ? cell.v : cell.f;
+        return val !== null && val !== undefined ? String(val).trim() : "";
+      };
+
       data.table.rows.forEach((row) => {
-        const entry = {};
-        cols.forEach((colName, idx) => {
-          const cell = row.c[idx];
-          entry[colName] =
-            cell && cell.v !== null && cell.v !== undefined
-              ? String(cell.v).trim()
-              : "";
-        });
+        const rawCat = getVal(row, 0);
+        const title = getVal(row, 1);
+        const desc = getVal(row, 2);
+        const img = getVal(row, 3);
+        const video = getVal(row, 4);
+        const price = getVal(row, 5);
+        const date = getVal(row, 6);
+        const opensea = getVal(row, 7);
 
-        const category = (entry.category || "art").toLowerCase();
-        if (!entry.title || (!entry.img && !entry.video)) return;
+        // Skip header row if included, or rows missing title or media
+        if (!rawCat || rawCat.toLowerCase() === "category") return;
+        if (!title || (!img && !video)) return;
 
-        const item = {
-          title: entry.title,
-          desc: entry.desc,
-        };
+        const category = rawCat.toLowerCase();
+        const item = { title, desc };
 
-        if (entry.img) item.img = entry.img;
-        if (entry.video) item.video = entry.video;
-        if (entry.price) item.price = entry.price;
-        if (entry.date) item.date = entry.date;
-        if (entry.opensea) item.opensea = entry.opensea;
+        if (img) item.img = img;
+        if (video) item.video = video;
+        if (price) item.price = price;
+        if (date) item.date = date;
+        if (opensea) item.opensea = opensea;
 
         if (!grouped[category]) grouped[category] = [];
         grouped[category].push(item);
@@ -61,8 +66,10 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (err) {
       console.error("Error loading artworks from Google Sheet:", err);
       artTitle.textContent = "Could not load gallery";
-      artDesc.textContent = "Check that the Google Sheet is shared publicly and SHEET_ID is set.";
+      artDesc.textContent =
+        "Check that the Google Sheet is shared publicly and SHEET_ID is set.";
     }
+  }
   }
 
   function updateArt() {
