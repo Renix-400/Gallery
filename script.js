@@ -5,12 +5,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const GVIZ_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(SHEET_NAME)}`;
 
   let artworks = {
-    anime: [],
+    art: [],
     animation: [],
     nft: [],
   };
 
-  let currentCategory = "anime";
+  let currentCategory = "art";
   let currentIndex = 0;
 
   const artTitle = document.getElementById("artTitle");
@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const data = JSON.parse(jsonText);
 
       const cols = data.table.cols.map((c) => c.label.trim().toLowerCase());
-      const grouped = { anime: [], animation: [], nft: [] };
+      const grouped = { art: [], animation: [], nft: [] };
 
       data.table.rows.forEach((row) => {
         const entry = {};
@@ -37,7 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
               : "";
         });
 
-        const category = (entry.category || "anime").toLowerCase();
+        const category = (entry.category || "art").toLowerCase();
         if (!entry.title || (!entry.img && !entry.video)) return;
 
         const item = {
