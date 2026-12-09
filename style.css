@@ -178,11 +178,11 @@ main {
     z-index: 2;
   }
 
-  .left {
+  .nav-arrow.left {
     left: 8px;
   }
 
-  .right {
+  .nav-arrow.right {
     right: 8px;
   }
 }
