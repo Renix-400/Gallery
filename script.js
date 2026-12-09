@@ -159,21 +159,24 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!btn.dataset.category) return;
       currentCategory = btn.dataset.category;
       currentIndex = 0;
+      getFilteredList()
       updateArt();
     });
   });
 
   document.getElementById("prevBtn").addEventListener("click", () => {
-    const list = artworks[currentCategory] || [];
+    const list = getFilteredList();
     if (!list.length) return;
     currentIndex = (currentIndex - 1 + list.length) % list.length;
+    getFilteredList()
     updateArt();
   });
 
   document.getElementById("nextBtn").addEventListener("click", () => {
-    const list = artworks[currentCategory] || [];
+    const list = getFilteredList();
     if (!list.length) return;
     currentIndex = (currentIndex + 1) % list.length;
+    getFilteredList()
     updateArt();
   });
 
@@ -269,3 +272,34 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+const searchInput = document.getElementById("artSearch");
+let searchQuery = "";
+
+function getFilteredList() {
+  const q = searchQuery.trim().toLowerCase();
+  if (!q) {
+    return artworks[currentCategory] || [];
+  }
+
+  const allItems = [
+    ...(artworks.art || []),
+    ...(artworks.animation || []),
+    ...(artworks.nft || []),
+  ];
+
+  return allItems.filter((item) => {
+    const titleMatch = (item.title || "").toLowerCase().includes(q);
+    const descMatch = (item.desc || "").toLowerCase().includes(q);
+    return titleMatch || descMatch;
+  });
+}
+
+#artSearch const searchInput = document.getElementById("artSearch");
+if (searchInput) {
+  searchInput.addEventListener("input", (e) => {
+    searchQuery = e.target.value || "";
+    currentIndex = 0;
+    updateArt();
+  });
+}
