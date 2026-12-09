@@ -17,6 +17,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const artDesc = document.getElementById("artDesc");
   const artMeta = document.getElementById("artMeta");
 
+  function updateDynamicBackground(item) {
+    const bgEl = document.getElementById("dynamicBg");
+    if (!bgEl) return;
+
+    if (item && item.img) {
+      bgEl.style.backgroundImage = `url("${item.img}")`;
+    } else {
+      bgEl.style.backgroundImage = "";
+    }
+  }
+
   async function fetchArtworksFromSheet() {
     try {
       const res = await fetch(GVIZ_URL);
@@ -70,7 +81,6 @@ document.addEventListener("DOMContentLoaded", () => {
         "Check that the Google Sheet is shared publicly and SHEET_ID is set.";
     }
   }
-  
 
   function updateArt() {
     const content = document.querySelector(".art-content");
@@ -86,6 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
       artTitle.textContent = "No pieces in this category yet";
       artDesc.textContent = "";
       artMeta.innerHTML = "";
+      updateDynamicBackground(null);
       return;
     }
 
@@ -117,6 +128,8 @@ document.addEventListener("DOMContentLoaded", () => {
         img.style.marginBottom = "1rem";
         mediaContainer.prepend(img);
       }
+
+      updateDynamicBackground(item);
 
       artTitle.textContent = item.title;
       artDesc.textContent = item.desc;
