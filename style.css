@@ -234,14 +234,13 @@ body.loaded {
   position: fixed;
   inset: -24px;
   z-index: -2;
-  background: radial-gradient(circle at top, #232736, #0f1117 75%);
+  background-color: #161922;
   background-size: cover;
   background-position: center;
-  filter: blur(26px) saturate(1.1) brightness(0.68);
+  filter: blur(18px) saturate(1.15) brightness(0.85);
   transform: scale(1.08);
   pointer-events: none;
   transition: background-image 0.3s ease;
-}
 }
 
 .music-button {
