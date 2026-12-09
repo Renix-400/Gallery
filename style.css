@@ -25,6 +25,14 @@ header {
   font-weight: bold;
 }
 
+.art-main-column {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .search-bar-wrap {
   width: 100%;
   display: flex;
