@@ -158,17 +158,20 @@ main {
     right: 0;
   }
 }
+
 .art-content img,
-.art-content h2,
-.art-content p,
+.art-content video,
+#artTitle,
+#artDesc,
 #artMeta {
   opacity: 0;
-  transition: background-image 0.3s ease;
+  transition: opacity 0.35s ease;
 }
 
 .art-content.fade-in img,
-.art-content.fade-in h2,
-.art-content.fade-in p,
+.art-content.fade-in video,
+.art-content.fade-in #artTitle,
+.art-content.fade-in #artDesc,
 .art-content.fade-in #artMeta {
   opacity: 1;
 }
