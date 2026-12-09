@@ -102,11 +102,23 @@ main {
 }
 
 .nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
   font-size: 2rem;
   cursor: pointer;
   user-select: none;
   padding: 0 1rem;
   color: #333;
+}
+
+.nav-arrow.left {
+  left: 8px;
+}
+
+.nav-arrow.right {
+  right: 8px;
 }
 
 .art-content {
