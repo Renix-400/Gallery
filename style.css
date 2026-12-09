@@ -385,12 +385,17 @@ body.loaded {
     gap: 6px !important;
   }
 
-  .categories button,
-  .open-drop-btn {
-    flex: 1 1 calc(50% - 6px);
-    padding: 8px 10px !important;
+  .categories button {
+    flex: 1 1 calc(33.333% - 6px);
+    padding: 8px 6px !important;
     font-size: 0.85rem !important;
     white-space: nowrap;
+  }
+
+  .categories .open-drop-btn {
+    flex: 1 1 100%;
+    padding: 8px 10px !important;
+    font-size: 0.85rem !important;
   }
 
   .art-display {
@@ -414,17 +419,13 @@ body.loaded {
   #artTitle {
     font-size: 1.15rem;
     line-height: 1.3;
+    word-break: break-word;
   }
 
-  /* Move arrows below/beside cleanly instead of overlapping the artwork edges */
   .nav-arrow {
     position: static !important;
     transform: none !important;
     padding: 4px 14px !important;
     font-size: 1.3rem !important;
-  }
-}
-    line-height: 1.3;
-    word-break: break-word;
   }
 }
