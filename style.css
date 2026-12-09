@@ -415,7 +415,7 @@ body.loaded {
   .art-content img,
   .art-content video {
     height: 260px;
-  }
+  }}
 
   /* Fix narrow phone squishing cleanly */
 @media (max-width: 600px) {
@@ -475,4 +475,4 @@ body.loaded {
     padding: 16px 12px;
   }
 }
-}
+
