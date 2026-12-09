@@ -12,10 +12,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let currentCategory = "art";
   let currentIndex = 0;
+  let searchQuery = "";
 
   const artTitle = document.getElementById("artTitle");
   const artDesc = document.getElementById("artDesc");
   const artMeta = document.getElementById("artMeta");
+  const searchInput = document.getElementById("artSearch");
 
   function updateDynamicBackground(item) {
     const bgEl = document.getElementById("dynamicBg");
@@ -26,6 +28,25 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
       bgEl.style.backgroundImage = "";
     }
+  }
+
+  function getFilteredList() {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) {
+      return artworks[currentCategory] || [];
+    }
+
+    const allItems = [
+      ...(artworks.art || []),
+      ...(artworks.animation || []),
+      ...(artworks.nft || []),
+    ];
+
+    return allItems.filter((item) => {
+      const titleMatch = (item.title || "").toLowerCase().includes(q);
+      const descMatch = (item.desc || "").toLowerCase().includes(q);
+      return titleMatch || descMatch;
+    });
   }
 
   async function fetchArtworksFromSheet() {
@@ -84,7 +105,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function updateArt() {
     const content = document.querySelector(".art-content");
-    const list = artworks[currentCategory] || [];
+    const list = getFilteredList();
     const buyBtn = document.getElementById("buyBtn");
 
     buyBtn.style.display = "none";
@@ -93,7 +114,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!list.length) {
       const oldMedia = content.querySelector("img, video");
       if (oldMedia) oldMedia.remove();
-      artTitle.textContent = "No pieces in this category yet";
+      artTitle.textContent = searchQuery.trim()
+        ? "No matching pieces found"
+        : "No pieces in this category yet";
       artDesc.textContent = "";
       artMeta.innerHTML = "";
       updateDynamicBackground(null);
@@ -154,12 +177,21 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 100);
   }
 
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value || "";
+      currentIndex = 0;
+      updateArt();
+    });
+  }
+
   document.querySelectorAll(".categories button").forEach((btn) => {
     btn.addEventListener("click", () => {
       if (!btn.dataset.category) return;
       currentCategory = btn.dataset.category;
       currentIndex = 0;
-      getFilteredList()
+      searchQuery = "";
+      if (searchInput) searchInput.value = "";
       updateArt();
     });
   });
@@ -168,7 +200,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const list = getFilteredList();
     if (!list.length) return;
     currentIndex = (currentIndex - 1 + list.length) % list.length;
-    getFilteredList()
     updateArt();
   });
 
@@ -176,7 +207,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const list = getFilteredList();
     if (!list.length) return;
     currentIndex = (currentIndex + 1) % list.length;
-    getFilteredList()
     updateArt();
   });
 
@@ -272,34 +302,3 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
-
-const searchInput = document.getElementById("artSearch");
-let searchQuery = "";
-
-function getFilteredList() {
-  const q = searchQuery.trim().toLowerCase();
-  if (!q) {
-    return artworks[currentCategory] || [];
-  }
-
-  const allItems = [
-    ...(artworks.art || []),
-    ...(artworks.animation || []),
-    ...(artworks.nft || []),
-  ];
-
-  return allItems.filter((item) => {
-    const titleMatch = (item.title || "").toLowerCase().includes(q);
-    const descMatch = (item.desc || "").toLowerCase().includes(q);
-    return titleMatch || descMatch;
-  });
-}
-
-#artSearch const searchInput = document.getElementById("artSearch");
-if (searchInput) {
-  searchInput.addEventListener("input", (e) => {
-    searchQuery = e.target.value || "";
-    currentIndex = 0;
-    updateArt();
-  });
-}
