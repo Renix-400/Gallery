@@ -338,3 +338,71 @@ body.loaded {
   cursor: pointer;
   color: white;
 }
+
+/* Mobile layout polish for Renix Art Gallery */
+@media (max-width: 768px) {
+  .gallery-layout,
+  .main-container,
+  .gallery-container,
+  main {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: 1fr !important;
+    gap: 14px;
+    padding: 12px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .sidebar,
+  .categories,
+  .category-list,
+  .category-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .sidebar button,
+  .categories button,
+  .category-list button,
+  .category-tabs button {
+    flex: 1 1 auto;
+    min-height: 40px;
+    padding: 8px 10px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .art-card,
+  .gallery-card,
+  .artwork-card,
+  .card {
+    width: 100%;
+    max-width: 100%;
+    padding: 14px;
+    margin: 0;
+    box-sizing: border-box;
+  }
+
+  .art-card img,
+  .gallery-card img,
+  .artwork-card img,
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  h1,
+  h2,
+  .art-title {
+    font-size: 1.25rem;
+    line-height: 1.3;
+    word-break: break-word;
+  }
+}
