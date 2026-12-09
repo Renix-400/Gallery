@@ -229,15 +229,19 @@ body.loaded {
   background: #3d3b37;
 }
 
-#bgVideo {
+/* Lightweight blurred background synced to active artwork */
+#dynamicBg {
   position: fixed;
-  top: 0;
-  left: 0;
-  min-width: 100%;
-  min-height: 100%;
-  object-fit: cover;
-  z-index: -1;
-  opacity: 50; /* adjust for visibility */
+  inset: -24px;
+  z-index: -2;
+  background: radial-gradient(circle at top, #232736, #0f1117 75%);
+  background-size: cover;
+  background-position: center;
+  filter: blur(26px) saturate(1.1) brightness(0.68);
+  transform: scale(1.08);
+  pointer-events: none;
+  transition: background-image 0.3s ease;
+}
 }
 
 .music-button {
