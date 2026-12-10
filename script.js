@@ -128,6 +128,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const price = getVal(row, 5);
         const date = getVal(row, 6);
         const opensea = getVal(row, 7);
+        const speedpaint = getVal(row, 8);
 
         // Skip header row if included, or rows missing title or media
         if (!rawCat || rawCat.toLowerCase() === "category") return;
@@ -141,6 +142,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (price) item.price = price;
         if (date) item.date = date;
         if (opensea) item.opensea = opensea;
+        if (speedpaint) item.speedpaint = speedpaint;
 
         if (!grouped[category]) grouped[category] = [];
         grouped[category].push(item);
@@ -161,6 +163,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const content = document.querySelector(".art-content");
     const list = getFilteredList();
     const buyBtn = document.getElementById("buyBtn");
+    const speedpaintBtn = document.getElementById("speedpaintBtn");
+      if (speedpaintBtn) {
+        speedpaintBtn.style.display = "none";
+        speedpaintBtn.removeAttribute("href");
+      }
 
     buyBtn.style.display = "none";
     buyBtn.onclick = null;
@@ -223,6 +230,16 @@ document.addEventListener("DOMContentLoaded", () => {
         item.price || item.date
           ? `Price: ${item.price || "-"} | Date: ${item.date || "-"}`
           : "";
+
+      if (speedpaintBtn) {
+        if (item.speedpaint) {
+          speedpaintBtn.href = item.speedpaint;
+          speedpaintBtn.style.display = "inline-flex";
+        } else {
+          speedpaintBtn.removeAttribute("href");
+          speedpaintBtn.style.display = "none";
+        }
+      }
 
       if (item.price) {
         buyBtn.style.display = "inline-block";
