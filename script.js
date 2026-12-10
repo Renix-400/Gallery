@@ -14,34 +14,59 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentIndex = 0;
   let searchQuery = "";
 
-const zoomModal = document.getElementById("zoomModal");
-const zoomStage = document.getElementById("zoomStage");
-const closeZoom = document.getElementById("closeZoom");
+  const zoomModal = document.getElementById("zoomModal");
+  const zoomStage = document.getElementById("zoomStage");
+  const closeZoom = document.getElementById("closeZoom");
 
-function openZoomModal(mediaEl) {
-  if (!zoomModal || !zoomStage || !mediaEl) return;
-  zoomStage.innerHTML = "";
+  function openZoomModal(mediaEl) {
+    if (!zoomModal || !zoomStage || !mediaEl) return;
 
-  const clone = mediaEl.cloneNode(true);
-  if (clone.tagName === "VIDEO") {
-    clone.controls = true;
-    clone.autoplay = true;
-    clone.loop = true;
+    const mainVideo = document.querySelector(".art-content video");
+    if (mainVideo && mainVideo !== mediaEl) {
+      mainVideo.pause();
+    }
+
+    zoomStage.innerHTML = "";
+
+    const clone = mediaEl.cloneNode(true);
+    if (clone.tagName === "VIDEO") {
+      clone.controls = true;
+      clone.autoplay = true;
+      clone.loop = true;
+      clone.muted = false;
+    }
+
+    zoomStage.appendChild(clone);
+    zoomModal.classList.add("active");
+    zoomModal.setAttribute("aria-hidden", "false");
   }
 
-  zoomStage.appendChild(clone);
-  zoomModal.classList.add("active");
-  zoomModal.setAttribute("aria-hidden", "false");
-}
+  function closeZoomModal() {
+    if (!zoomModal || !zoomStage) return;
+    const vid = zoomStage.querySelector("video");
+    if (vid) vid.pause();
+    zoomModal.classList.remove("active");
+    zoomModal.setAttribute("aria-hidden", "true");
+    zoomStage.innerHTML = "";
+  }
 
-function closeZoomModal() {
-  if (!zoomModal || !zoomStage) return;
-  const vid = zoomStage.querySelector("video");
-  if (vid) vid.pause();
-  zoomModal.classList.remove("active");
-  zoomModal.setAttribute("aria-hidden", "true");
-  zoomStage.innerHTML = "";
-}
+  if (closeZoom) {
+    closeZoom.addEventListener("click", closeZoomModal);
+  }
+
+  if (zoomModal) {
+    zoomModal.addEventListener("click", (e) => {
+      if (e.target === zoomModal) {
+        closeZoomModal();
+      }
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && zoomModal && zoomModal.classList.contains("active")) {
+      closeZoomModal();
+    }
+  });
 
   const artTitle = document.getElementById("artTitle");
   const artDesc = document.getElementById("artDesc");
@@ -137,25 +162,6 @@ function closeZoomModal() {
     const list = getFilteredList();
     const buyBtn = document.getElementById("buyBtn");
 
-    mediaEl.addEventListener("click", () => openZoomModal(mediaEl));
-    if (closeZoom) {
-  closeZoom.addEventListener("click", closeZoomModal);
-}
-
-if (zoomModal) {
-  zoomModal.addEventListener("click", (e) => {
-    if (e.target === zoomModal) {
-      closeZoomModal();
-    }
-  });
-}
-
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && zoomModal && zoomModal.classList.contains("active")) {
-    closeZoomModal();
-  }
-});
-
     buyBtn.style.display = "none";
     buyBtn.onclick = null;
 
@@ -181,6 +187,8 @@ document.addEventListener("keydown", (e) => {
       const oldMedia = mediaContainer.querySelector("img, video");
       if (oldMedia) oldMedia.remove();
 
+      let mediaEl = null;
+
       if (item.video) {
         const video = document.createElement("video");
         video.src = item.video;
@@ -191,6 +199,7 @@ document.addEventListener("keydown", (e) => {
         video.style.maxWidth = "100%";
         video.style.marginBottom = "1rem";
         mediaContainer.prepend(video);
+        mediaEl = video;
       } else if (item.img) {
         const img = document.createElement("img");
         img.src = item.img;
@@ -198,6 +207,11 @@ document.addEventListener("keydown", (e) => {
         img.style.maxWidth = "100%";
         img.style.marginBottom = "1rem";
         mediaContainer.prepend(img);
+        mediaEl = img;
+      }
+
+      if (mediaEl) {
+        mediaEl.addEventListener("click", () => openZoomModal(mediaEl));
       }
 
       updateDynamicBackground(item);
