@@ -14,6 +14,35 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentIndex = 0;
   let searchQuery = "";
 
+const zoomModal = document.getElementById("zoomModal");
+const zoomStage = document.getElementById("zoomStage");
+const closeZoom = document.getElementById("closeZoom");
+
+function openZoomModal(mediaEl) {
+  if (!zoomModal || !zoomStage || !mediaEl) return;
+  zoomStage.innerHTML = "";
+
+  const clone = mediaEl.cloneNode(true);
+  if (clone.tagName === "VIDEO") {
+    clone.controls = true;
+    clone.autoplay = true;
+    clone.loop = true;
+  }
+
+  zoomStage.appendChild(clone);
+  zoomModal.classList.add("active");
+  zoomModal.setAttribute("aria-hidden", "false");
+}
+
+function closeZoomModal() {
+  if (!zoomModal || !zoomStage) return;
+  const vid = zoomStage.querySelector("video");
+  if (vid) vid.pause();
+  zoomModal.classList.remove("active");
+  zoomModal.setAttribute("aria-hidden", "true");
+  zoomStage.innerHTML = "";
+}
+
   const artTitle = document.getElementById("artTitle");
   const artDesc = document.getElementById("artDesc");
   const artMeta = document.getElementById("artMeta");
@@ -107,6 +136,25 @@ document.addEventListener("DOMContentLoaded", () => {
     const content = document.querySelector(".art-content");
     const list = getFilteredList();
     const buyBtn = document.getElementById("buyBtn");
+
+    mediaEl.addEventListener("click", () => openZoomModal(mediaEl));
+    if (closeZoom) {
+  closeZoom.addEventListener("click", closeZoomModal);
+}
+
+if (zoomModal) {
+  zoomModal.addEventListener("click", (e) => {
+    if (e.target === zoomModal) {
+      closeZoomModal();
+    }
+  });
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && zoomModal && zoomModal.classList.contains("active")) {
+    closeZoomModal();
+  }
+});
 
     buyBtn.style.display = "none";
     buyBtn.onclick = null;
